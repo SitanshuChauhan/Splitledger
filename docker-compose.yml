@@ -1,0 +1,22 @@
+# Local PostgreSQL for development. The app does NOT use it yet (that starts in Block 3).
+# Start:  docker compose up -d      Stop:  docker compose down
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: splitledger-postgres
+    environment:
+      POSTGRES_DB: splitledger
+      POSTGRES_USER: splitledger
+      POSTGRES_PASSWORD: splitledger_dev   # dev-only password, never reuse in production
+    ports:
+      - "5433:5432"        # host port 5433 -> container port 5432 (5433 avoids clashing with a local Postgres)
+    volumes:
+      - splitledger-pgdata:/var/lib/postgresql/data   # keeps data when the container is recreated
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U splitledger -d splitledger"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  splitledger-pgdata:
