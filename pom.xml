@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- The parent supplies tested, compatible versions of ~hundreds of libraries -->
+    <!-- The parent supplies tested, compatible versions of hundreds of libraries -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -12,7 +12,6 @@
         <relativePath/>
     </parent>
 
-    <!-- Our project's own identity -->
     <groupId>com.splitledger</groupId>
     <artifactId>splitledger</artifactId>
     <version>0.0.1-SNAPSHOT</version>
@@ -30,7 +29,7 @@
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
-        <!-- JUnit 5, AssertJ, Mockito, Spring test support (only used when running tests) -->
+        <!-- JUnit 5, AssertJ, Mockito, MockMvc (only used when running tests) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
