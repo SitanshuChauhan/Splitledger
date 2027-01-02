@@ -2,5 +2,16 @@ spring:
   application:
     name: splitledger
 
+  # Where the database is. These match docker-compose.yml (Postgres on port 5433).
+  datasource:
+    url: jdbc:postgresql://localhost:5433/splitledger
+    username: splitledger
+    password: splitledger_dev
+
+  jpa:
+    open-in-view: false        # load everything we need inside service methods; don't keep DB sessions open during the HTTP response
+    hibernate:
+      ddl-auto: none           # Flyway owns the schema; Hibernate must never create or change tables
+
 server:
   port: 8080

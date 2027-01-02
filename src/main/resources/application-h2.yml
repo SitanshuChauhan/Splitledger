@@ -1,0 +1,8 @@
+# Profile "h2": an in-memory database that lives only while the app runs.
+# Used by the tests, and lets you run the app without Docker:
+#   IntelliJ: Run configuration > Active profiles: h2      Terminal: mvn spring-boot:run -Dspring-boot.run.profiles=h2
+spring:
+  datasource:
+    url: jdbc:h2:mem:splitledger;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
